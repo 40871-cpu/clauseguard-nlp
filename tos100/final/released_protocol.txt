@@ -1,0 +1,1 @@
+Primary Guided. Same four fixed SVM systems. Use original DataHandle.get_split, no refit. Choose lowest validation F1-maximizing threshold per class. Mean binary positive F1 across released folds then categories. Report all results. This follows an earlier study on these public folds.
