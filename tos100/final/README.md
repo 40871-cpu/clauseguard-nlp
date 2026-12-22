@@ -3,6 +3,15 @@
 
 [Report](report.pdf) · [Executed notebook](ClauseGuard.ipynb) · [Results](results.json) · [Frozen protocol](https://github.com/40871-cpu/clauseguard-nlp/commit/770bc9c808e8cafb33f0c975c1834644672b6174)
 
+## Team
+
+Proposed division of the presentation, with equal speaking time
+
+- **Dilnaz Umarova** — research question, related work, dataset and split checks.
+- **Jalil Kurbanov** — model design, experiments, results and error analysis.
+
+AI assisted with the project.
+
 ## Scope of the SOTA claim
 
 **To the best of our knowledge, ClauseGuard achieves the highest reported performance under the original released ToS-100 ten-fold evaluation protocol.**
@@ -69,4 +78,4 @@ Tectonic is a separate LaTeX compiler. The PDF source contains the recorded numb
 * experiment.py uses the [released splits and corpus](https://github.com/federicoruggeri/Memnet_ToS/tree/21dce3c609067e32a89f71d6a99fb6d69ae7670c). Inner GroupKFold uses five deterministic splits. All IDF and similarity statistics are learned inside each fit. SVM seed 42. Thresholds maximize pooled inner F1 before refitting on 90 contracts. No test threshold selection. parallel.py optionally dispatches named folds. fit.log and worker logs cover folds 0–3, 4/7/9 and 5/6/8. Local protobuf warnings in encode.log did not stop encoding.
 * predictions.npz contains pred[row,method,category], fold, methods and categories in original CSV order. scores.csv contains per-fold counts and the exact-match exclusion check. results.json includes percentile intervals (10,000 bootstrap draws, seed 42). Inspect zero-based rows 2275, 5148, 2297, 16952 and 7945 in the notebook.
 * [Ruggeri et al., Table 7](https://doi.org/10.1007/s10506-021-09288-2) gives a strong MANN mean of 62.44% calculated across five columns. Its paper describes 21,063 sentences vs 20,417 released, and holds back validation data. [TACL 2026, Table 2](https://aclanthology.org/2026.tacl-1.107/) uses repeated 80/10/10 splits and binary macro-F1.
-* The parent directory contains the earlier 66.09% benchmark on GitHub. The original UNFAIR-ToS project is untouched. Use this directory's requirements and commands for the report. Data and model weights remain upstream. AI assistance is described in the report.
+* The parent directory contains the earlier 66.09% benchmark on GitHub. The original UNFAIR-ToS project is untouched. Use this directory's requirements and commands for the report. Data and model weights remain upstream.
