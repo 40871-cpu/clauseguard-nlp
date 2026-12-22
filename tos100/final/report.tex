@@ -19,10 +19,9 @@ We combine word features, frozen MiniLM embeddings and similarities to 78 expert
 \section{Introduction}
 A clause can mention removal because a user may delete a post or because a provider may take it down without warning. A detector that keys on the word \emph{remove} misses who holds the right. We ask whether similarity to short descriptions of provider powers helps a classifier distinguish these cases. Our second concern is calibration. With only 106 arbitration examples, a single validation partition can give an unstable estimate of the decision threshold.
 \section{Team}
-Proposed division of the presentation, with equal speaking time:\\
-\textbf{Dilnaz Umarova} --- research question, related work, dataset and split checks.\\
-\textbf{Jalil Kurbanov} --- model design, experiments, results and error analysis.\\
-AI assisted with the project. Labels and rationales come from the original researchers [2].
+\textbf{Dilnaz Umarova (50\%)} reviewed the literature and prior approaches, prepared and preprocessed the dataset, developed and implemented the baselines, analyzed errors and prepared the report.\\
+\textbf{Jalil Kurbanov (50\%)} designed and implemented the proposed model, engineered features and computed semantic embeddings, evaluated the models, tuned hyperparameters, verified reproducibility and prepared the repository.\\
+\textit{AI assistance.} AI tools were used to assist with project development and report preparation.
 \section{Related Work}
 CLAUDETTE [1] established sentence-level screening of consumer contracts. LexGLUE [3] uses a different eight-label task and split. Its scores cannot be transferred to this five-task evaluation. Ruggeri et al. [2] use a memory network to retrieve legal rationales. Strong supervision links individual clauses to explanations. Here the same fixed bank is available to every sentence without instance-specific links.
 

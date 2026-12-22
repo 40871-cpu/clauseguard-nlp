@@ -5,12 +5,11 @@
 
 ## Team
 
-Proposed division of the presentation, with equal speaking time
+**Dilnaz Umarova (50%)** reviewed the literature and prior approaches, prepared and preprocessed the dataset, developed and implemented the baselines, analyzed errors and prepared the report.
 
-- **Dilnaz Umarova** — research question, related work, dataset and split checks.
-- **Jalil Kurbanov** — model design, experiments, results and error analysis.
+**Jalil Kurbanov (50%)** designed and implemented the proposed model, engineered features and computed semantic embeddings, evaluated the models, tuned hyperparameters, verified reproducibility and prepared the repository.
 
-AI assisted with the project.
+**AI assistance.** AI tools were used to assist with project development and report preparation.
 
 ## Scope of the SOTA claim
 
