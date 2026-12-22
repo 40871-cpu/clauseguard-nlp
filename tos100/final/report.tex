@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{booktabs,amsmath,graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\markright{ClauseGuard \hfill ODS \quad Autumn 2026 \qquad}
+\begin{document}
+\begin{center}
+{\small NATURAL LANGUAGE PROCESSING \& LLMs \quad / \quad ODS, AUTUMN 2026}\\[12pt]
+{\LARGE\bfseries ClauseGuard: Can expert guidelines improve\\[4pt] unfair clause detection?}\\[10pt]
+{\large Dilnaz Umarova \qquad Jalil Kurbanov}\\[4pt]
+22 December 2026
+\end{center}
+\begin{abstract}
+We combine word features, frozen MiniLM embeddings and similarities to 78 expert rationales to detect five types of potentially unfair terms. On 100 contracts, thresholds calibrated across held-out training documents yield 67.72\% mean positive-class F1. Removing rationale features reduces the score to 66.96\%. Our score exceeds the 62.44\% mean derived from the strongest single model in Ruggeri et al. [2], but the released data and fitting protocol differ from the paper. Code and predictions: \href{https://github.com/40871-cpu/clauseguard-nlp/tree/ods-tos100-final/tos100/final}{\texttt{github.com/40871-cpu/clauseguard-nlp}} (branch \texttt{ods-tos100-final}).
+\end{abstract}
+\section{Introduction}
+A clause can mention removal because a user may delete a post or because a provider may take it down without warning. A detector that keys on the word \emph{remove} misses who holds the right. We ask whether similarity to short descriptions of provider powers helps a classifier distinguish these cases. Our second concern is calibration. With only 106 arbitration examples, a single validation partition can give an unstable estimate of the decision threshold.
+\section{Team}
+Dilnaz Umarova and Jalil Kurbanov are the project authors. No individual task allocation is asserted. OpenAI Codex assisted with literature search, programming, execution, verification and writing. Labels and rationales come from the original researchers [2].
+\section{Related Work}
+CLAUDETTE [1] established sentence-level screening of consumer contracts. LexGLUE [3] uses a different eight-label task and split. Its scores cannot be transferred to this five-task evaluation. Ruggeri et al. [2] use a memory network to retrieve legal rationales. Strong supervision links individual clauses to explanations. Here the same fixed bank is available to every sentence without instance-specific links.
+
+The 2026 guideline study [4, Table 2] reports best binary macro-F1 values of 80.14, 90.23, 79.02, 80.39 and 86.86\% in the category order below. It uses ten repeated 80/10/10 document splits and averages over both classes. We exclude it from the ranking because both the averaging rule and the held-out documents differ.
+\newpage
+\section{Model Description}
+For a clause $x$, let $w$ denote its unit-length TF--IDF vector and $e$ its unit-length MiniLM sentence vector [5,6]. We embed each expert description $g_i$ with the same frozen encoder. The $i$th feature is $r_i=e^\top e(g_i)$. A linear SVM for each label receives
+\[
+  \phi(x)=[\,w\,;\;0.65e\,;\;(0.25/\sqrt{78})\,Z(r)\,].
+\]
+$Z$ standardizes each similarity using only the current training partition. Scaling by the square root of the bank size limits the contribution of 78 standardized coordinates. A margin at or above the calibrated threshold marks the clause positive.
+
+\textbf{Why the bank may help.} With a frozen encoder, centered similarity features are affine functions of $e$. A linear classifier already has access to this information. Adding the bank changes how L2 regularization penalizes directions aligned with the guidelines. The ablation tests this bias. The classifier does not generate explanations.
+\section{Dataset}
+We use the authors' \href{https://github.com/federicoruggeri/Memnet_ToS/tree/21dce3c609067e32a89f71d6a99fb6d69ae7670c}{Memnet\_ToS release} [2]. Each English sentence has five binary targets. Of 20,417 rows, 18,843 have none of the five labels, 1,446 have one, 118 have two and 10 have three. A negative example may still carry a category outside this study.
+\begin{center}
+\small
+\begin{tabular}{llrrrr}\toprule
+Code&Category&Positive&Negative&Share&Contracts with label\\\midrule
+A&Arbitration&106&20,311&0.52\%&43\\
+CH&Unilateral change&344&20,073&1.68\%&97\\
+CR&Content removal&216&20,201&1.06\%&83\\
+LTD&Liability limitation&626&19,791&3.07\%&98\\
+TER&Unilateral termination&420&19,997&2.06\%&93\\\bottomrule
+\end{tabular}\\[4pt]
+Table 1. Counts in the downloadable CSV. Categories overlap.
+\end{center}
+The article [2, Table 1 and surrounding text] describes 21,063 sentences and 629 LTD positives. The released CSV has 646 fewer rows and three fewer LTD positives. The other four positive counts and all five document counts agree. We cannot establish which rows changed.
+\section{Experiments}
+Each of the ten published outer folds holds out ten entire contracts. Within the other 90, five grouped splits produce out-of-fold margins (72 fit, 18 validation). For each method and category we pool these margins, maximize positive F1 over unique thresholds, break ties at the lowest threshold and refit on all 90 contracts. The test fold is then scored with its locked thresholds. The reference study held back 20\% of the 90 for validation [2]. Our refit uses more labeled examples per final classifier.
+\newpage
+\textbf{Settings.} We hash word unigrams and bigrams into $2^{18}$ unsigned bins, then fit sublinear TF--IDF inside each split. MiniLM uses masked mean pooling, 128 tokens and batches of 64 on Apple MPS. CPU LinearSVC uses $C=1$, L2 regularization, squared hinge loss, no class weights, seed 42 and at most 3,000 iterations. Fixed scales and all four systems were \href{https://github.com/40871-cpu/clauseguard-nlp/commit/770bc9c808e8cafb33f0c975c1834644672b6174}{committed before scoring}. Earlier project scores were already public, so this is an exploratory benchmark extension.
+\section{Results}
+For each label we average $2TP/(2TP+FP+FN)$ over the ten test folds, then take the unweighted mean over labels. The original \href{https://github.com/federicoruggeri/Memnet_ToS/blob/21dce3c609067e32a89f71d6a99fb6d69ae7670c/configs/cv_test_config.json}{evaluation configuration} specifies binary F1 with positive label 1. Means below are calculated before display rounding.
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+System & A & CH & CR & LTD & TER & Mean\\\midrule
+\multicolumn{7}{l}{\emph{Published context [2, Table 7]. Different fitting budget and corpus counts.}}\\
+SVM&35.00&67.30&53.80&63.60&63.60&56.66\\
+CNN&36.10&65.40&58.40&62.70&61.20&56.76\\
+LSTM&32.60&63.90&49.80&58.90&58.90&52.82\\
+MANN weak&50.30&67.00&59.60&64.90&66.40&61.64\\
+MANN strong&52.60&66.50&60.60&65.90&66.60&62.44\\\midrule
+\multicolumn{7}{l}{\emph{Controlled experiment on the same released rows, splits and calibration.}}\\
+Word&55.40&73.95&61.93&68.34&71.32&66.19\\
+Dense (MiniLM)&45.45&61.92&58.08&59.96&61.36&57.35\\
+Fusion (word + dense)&54.11&\textbf{76.42}&64.28&69.11&70.86&66.96\\
+Guided (all features)&\textbf{55.82}&75.64&\textbf{65.84}&\textbf{69.25}&\textbf{72.08}&\textbf{67.72}\\\bottomrule
+\end{tabular}\\[4pt]
+Table 2. Mean positive F1 (\%). Bold indicates the best controlled result.
+\end{center}
+\includegraphics[width=\linewidth]{comparison.pdf}
+{\small Figure 1. Label means and paired fold differences. Bars above zero favor Guided.}
+
+Guided gains 1.54 points over Word and 0.77 over Fusion using unrounded scores. It wins seven folds against Fusion, while CH drops 0.78 points. Resampling the ten paired fold means 10,000 times (seed 42) gives a descriptive 95\% percentile interval of $[-0.02,1.48]$ points for the gain and $[64.75,70.93]$\% for Guided. Training sets overlap, so the intervals do not establish significance.
+\newpage
+\section{Error Analysis}
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Category&True positives&False positives&Misses&Precision&Recall\\\midrule
+A&50&31&56&61.73&47.17\\
+CH&244&60&100&80.26&70.93\\
+CR&148&82&68&64.35&68.52\\
+LTD&441&205&185&68.27&70.45\\
+TER&324&150&96&68.35&77.14\\\bottomrule
+\end{tabular}\\[4pt]
+Table 3. Guided counts pooled across contracts. Precision and recall are percentages.
+\end{center}
+\textbf{Who controls removal?} In CSV row 2275 (zero-based), the words \emph{offer you ways to access and remove content} describe a user's options. Guided incorrectly flags CR. Row 5148 describes \emph{permanent removal of any posting} without an explicit actor. The detector misses it. Both examples suggest testing adjacent context and actor identification.
+
+\textbf{Overlapping powers.} In row 2297 a provider may stop service or impose new limits. Guided predicts CH and misses the annotated TER. The wording supports multiple readings. This is a disagreement with the released labels, not a legal determination. Arbitration has the lowest recall. A reference to an award in row 16952 is missed, while a procedural reference to the arbitration association in row 7945 triggers a false alarm.
+
+\textbf{Leakage checks.} Contract IDs never overlap within a split. Removing the 453 test instances with exact text matches in their outer training sets from scoring gives 67.86\% for Guided. This sensitivity check leaves the fitted models unchanged. Near duplicates may remain. We exclude document names, target links and explanations tied to particular rows. The shared bank was developed for this corpus and may reflect held-out language. The encoder card [6] lists no ToS-100 label training. Raw text overlap with web pretraining cannot be ruled out.
+\section{Conclusion}
+Guided reaches 67.72\%, 5.28 points above the published strong MANN mean and 5.12 above the 62.60 classwise maximum averaged across methods. The latter combines different models. The controlled estimate for adding guidelines is much smaller. Data discrepancies, refitting and uncertain fold effects preclude a verified SOTA claim. Review by a qualified reader remains necessary.
+\section*{References}
+\small
+{}[1] Lippi et al. (2019). \href{https://doi.org/10.1007/s10506-019-09243-2}{CLAUDETTE: an automated detector of potentially unfair clauses in online terms of service}. Artificial Intelligence and Law.\\
+{}[2] Ruggeri et al. (2022). \href{https://doi.org/10.1007/s10506-021-09288-2}{Detecting and explaining unfairness in consumer contracts through memory networks}. Artificial Intelligence and Law 30, 59--92.\\
+{}[3] Chalkidis et al. (2022). \href{https://aclanthology.org/2022.acl-long.297/}{LexGLUE: A Benchmark Dataset for Legal Language Understanding in English}. ACL.\\
+{}[4] Ruggeri et al. (2026). \href{https://aclanthology.org/2026.tacl-1.107/}{Let Guidelines Guide You: A Prescriptive Guideline-Centered Data Annotation Methodology}. TACL 14.\\
+{}[5] Wang et al. (2020). \href{https://arxiv.org/abs/2002.10957}{MiniLM: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers}. NeurIPS.\\
+{}[6] Sentence Transformers. \href{https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/c9745ed1d9f207416be6d2e6f8de32d1f16199bf}{all-MiniLM-L6-v2 model card and training data}, revision c9745ed.
+\end{document}
