@@ -14,7 +14,7 @@
 22 December 2026
 \end{center}
 \begin{abstract}
-We combine word features, frozen MiniLM embeddings and similarities to 78 expert rationales to detect five types of potentially unfair terms. On 100 contracts, thresholds calibrated across held-out training documents yield 67.72\% mean positive-class F1. Removing rationale features reduces the score to 66.96\%. Our score exceeds the 62.44\% mean derived from the strongest single model in Ruggeri et al. [2], but the released data and fitting protocol differ from the paper. Code and predictions: \href{https://github.com/40871-cpu/clauseguard-nlp/tree/ods-tos100-final/tos100/final}{\texttt{github.com/40871-cpu/clauseguard-nlp}} (branch \texttt{ods-tos100-final}).
+We combine word features, frozen MiniLM embeddings and similarities to 78 expert rationales to detect five types of potentially unfair terms. On 100 contracts, thresholds calibrated across held-out training documents yield 67.72\% mean positive-class F1. Removing rationale features reduces the score to 66.96\%. Using the authors' split code without refitting gives 65.92\% versus 62.44\% for strong MANN [2]. The published and released corpus sizes differ. Code and predictions: \href{https://github.com/40871-cpu/clauseguard-nlp/tree/ods-tos100-final/tos100/final}{\texttt{github.com/40871-cpu/clauseguard-nlp}} (branch \texttt{ods-tos100-final}).
 \end{abstract}
 \section{Introduction}
 A clause can mention removal because a user may delete a post or because a provider may take it down without warning. A detector that keys on the word \emph{remove} misses who holds the right. We ask whether similarity to short descriptions of provider powers helps a classifier distinguish these cases. Our second concern is calibration. With only 106 arbitration examples, a single validation partition can give an unstable estimate of the decision threshold.
@@ -76,7 +76,29 @@ Table 2. Mean positive F1 (\%). Bold indicates the best controlled result.
 
 Guided gains 1.54 points over Word and 0.77 over Fusion using unrounded scores. It wins seven folds against Fusion, while CH drops 0.78 points. Resampling the ten paired fold means 10,000 times (seed 42) gives a descriptive 95\% percentile interval of $[-0.02,1.48]$ points for the gain and $[64.75,70.93]$\% for Guided. Training sets overlap, so the intervals do not establish significance.
 \newpage
-\section{Error Analysis}
+\section{Replication with the authors' split function}
+\textbf{Question.} Does the result still exceed the published reference without refitting on validation data? We fixed Guided as the primary system and retained all three controls, the same frozen vectors and the settings on page 3. The \href{https://github.com/40871-cpu/clauseguard-nlp/commit/d254470222c671cbbb64731e66570171aaf85dfa}{replication protocol and code} were committed before computing these scores. The outer folds had already been evaluated in the first experiment.
+
+\textbf{Exact split implementation.} We executed the original \href{https://github.com/federicoruggeri/Memnet_ToS/blob/21dce3c609067e32a89f71d6a99fb6d69ae7670c/data_loader.py\#L131-L148}{DataHandle.get\_split} method from commit 21dce3c with the authors' configuration and prebuilt folds. It removes the ten test contracts and assigns the last $\lfloor 0.2N\rfloor$ remaining rows to validation in CSV order, where $N$ is the remaining row count. Fold 0 has 14,697 training, 3,674 validation and 2,046 test rows. Each fold shares one boundary contract between training and validation. No test contract appears in either. Exactly 401 held-out rows have verbatim training matches across contracts.
+
+\textbf{Fitting.} IDF, scaling and SVM fitting use only the initial training rows. Each threshold maximizes validation positive F1. We do not refit. We independently checked all 200 threshold optima and all 200 test F1 values. The three-initialization selection and early stopping in [2] concern neural networks. Our fixed-seed linear classifiers have no neural checkpoints.
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+System & A & CH & CR & LTD & TER & Mean\\\midrule
+MANN strong [2]&52.60&66.50&60.60&65.90&66.60&62.44\\
+Best per column [2]&52.60&67.30&60.60&65.90&66.60&62.60\\\midrule
+Word&50.51&71.98&62.29&67.99&70.96&64.75\\
+Dense&44.11&61.64&55.03&59.33&61.97&56.42\\
+Fusion&52.84&73.48&65.00&68.32&70.03&65.93\\
+Guided (primary)&53.56&73.16&64.70&68.97&69.21&65.92\\\bottomrule
+\end{tabular}\\[4pt]
+Table 3. Positive F1 (\%) on the released split protocol. First two rows derive from [2].
+\end{center}
+\textbf{Interpretation.} Guided exceeds the five published column maxima by 0.96, 5.86, 4.10, 3.07 and 2.61 points. The mean gap to strong MANN is 3.48 points. Fusion leads Guided by 0.013 points before rounding. The guideline advantage from page 3 does not persist under this calibration scheme. We retain the prespecified primary model.
+
+\textbf{Remaining uncertainty.} The \href{https://zenodo.org/records/22691656}{2026 course release by Ruggeri, Grundler and Torroni} independently describes 20,417 clauses. Its alternative split was not used. The authors' Git history contains one version of the CSV. We verified the released protocol but could not verify identity with all 21,063 rows described in [2]. The numeric gap is not proof of a new record.
+\newpage
+\section{Error Analysis for the Grouped Experiment}
 \begin{center}\small
 \begin{tabular}{lrrrrr}\toprule
 Category&True positives&False positives&Misses&Precision&Recall\\\midrule
@@ -86,7 +108,7 @@ CR&148&82&68&64.35&68.52\\
 LTD&441&205&185&68.27&70.45\\
 TER&324&150&96&68.35&77.14\\\bottomrule
 \end{tabular}\\[4pt]
-Table 3. Guided counts pooled across contracts. Precision and recall are percentages.
+Table 4. Guided counts pooled across contracts. Precision and recall are percentages.
 \end{center}
 \textbf{Who controls removal?} In CSV row 2275 (zero-based), the words \emph{offer you ways to access and remove content} describe a user's options. Guided incorrectly flags CR. Row 5148 describes \emph{permanent removal of any posting} without an explicit actor. The detector misses it. Both examples suggest testing adjacent context and actor identification.
 
@@ -94,7 +116,7 @@ Table 3. Guided counts pooled across contracts. Precision and recall are percent
 
 \textbf{Leakage checks.} Contract IDs never overlap within a split. Removing the 453 test instances with exact text matches in their outer training sets from scoring gives 67.86\% for Guided. This sensitivity check leaves the fitted models unchanged. Near duplicates may remain. We exclude document names, target links and explanations tied to particular rows. The shared bank was developed for this corpus and may reflect held-out language. The encoder card [6] lists no ToS-100 label training. Raw text overlap with web pretraining cannot be ruled out.
 \section{Conclusion}
-Guided reaches 67.72\%, 5.28 points above the published strong MANN mean and 5.12 above the 62.60 classwise maximum averaged across methods. The latter combines different models. The controlled estimate for adding guidelines is much smaller. Data discrepancies, refitting and uncertain fold effects preclude a verified SOTA claim. Review by a qualified reader remains necessary.
+Guided scores 65.92\% with the released split function and 67.72\% with grouped calibration and refitting. Both exceed the published strong MANN mean of 62.44\%. The contribution of guidelines depends on the protocol. Corpus discrepancies and prior use of these folds preclude a verified SOTA claim. Review by a qualified reader remains necessary.
 \section*{References}
 \small
 {}[1] Lippi et al. (2019). \href{https://doi.org/10.1007/s10506-019-09243-2}{CLAUDETTE: an automated detector of potentially unfair clauses in online terms of service}. Artificial Intelligence and Law.\\

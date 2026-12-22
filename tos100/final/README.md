@@ -3,6 +3,23 @@
 
 [Report](report.pdf) · [Executed notebook](ClauseGuard.ipynb) · [Results](results.json) · [Frozen protocol](https://github.com/40871-cpu/clauseguard-nlp/commit/770bc9c808e8cafb33f0c975c1834644672b6174)
 
+## Replication update · use page 4 for the paper comparison
+**65.92% Guided vs 62.44% strong MANN** (mean of the five positive F1 columns in [Table 7](https://doi.org/10.1007/s10506-021-09288-2)). Fusion scores 65.93%. The [locked follow-up](https://github.com/40871-cpu/clauseguard-nlp/commit/d254470222c671cbbb64731e66570171aaf85dfa) calls the original DataHandle.get_split from the pinned Python source, preserving CSV order. The final 20% of remaining rows are used for threshold selection only. One document crosses the train/validation boundary per fold as in the released code. Test contracts never overlap. The release contains 20,417 rows vs 21,063 in the paper. No verified SOTA claim.
+
+From tos100/final after installation and python fetch.py, run:
+
+    python released_eval.py
+
+For a fresh run, use python encode.py once, then:
+
+    python released.py
+    python released_eval.py --rebuild
+    python released_eval.py
+
+To skip fitting, copy evidence/released_fold_*.npz from the submission archive here before --rebuild. Rebuilding checks validation optima and regenerates predictions and tables. released_results.json is in percent. released_scores.csv uses fractions. The original grouped experiment below is separate. Both experiments used the same frozen vectors.
+
+## Grouped calibration and refit
+
 Can similarities to expert descriptions improve unfair-clause detection? Five independent linear SVMs flag arbitration, unilateral changes, content removal, liability limitations and unilateral termination. The target is the released annotation, not legal validity.
 
 | Same 10 document folds, mean positive F1 | % |
