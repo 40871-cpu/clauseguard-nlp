@@ -1,0 +1,1 @@
+Primary guided. Controls word, dense, fusion. Metric positive F1 mean over ten released folds then five classes. All four reported. No changes based on outer scores.
