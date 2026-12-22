@@ -1,0 +1,1033 @@
+{
+  "splits": {
+    "train": {
+      "rows": 5532,
+      "risk": 630,
+      "label_support": [
+        191,
+        139,
+        122,
+        73,
+        76,
+        39,
+        34,
+        28
+      ],
+      "median_words": 26.0,
+      "sha256": "09d6d53aa05a1338d399da97f36cae171ca0a85990402318d134a8c668c86182"
+    },
+    "validation": {
+      "rows": 2275,
+      "risk": 230,
+      "label_support": [
+        67,
+        59,
+        28,
+        32,
+        18,
+        18,
+        18,
+        9
+      ],
+      "median_words": 27.0,
+      "sha256": "6429ccec1085241b05083880fb73548361bc8fd05a6764152f9b8e43e4c177e6"
+    },
+    "test": {
+      "rows": 1607,
+      "risk": 172,
+      "label_support": [
+        38,
+        38,
+        38,
+        13,
+        23,
+        13,
+        16,
+        7
+      ],
+      "median_words": 27.0,
+      "sha256": "cf3a30be32f5635bc269b12685290a27b144ad837391e776a2070ff0c3a521c4"
+    }
+  },
+  "label_names": [
+    "Limitation of liability",
+    "Unilateral termination",
+    "Unilateral change",
+    "Content removal",
+    "Contract by using",
+    "Choice of law",
+    "Jurisdiction",
+    "Arbitration"
+  ],
+  "winner_selected_on_validation": "Hybrid SVM tuned",
+  "models": [
+    {
+      "model": "Word TF-IDF + LR",
+      "params": {
+        "C": 1.0,
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "thresholds": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "validation": {
+        "micro_f1": 0.9076586433260394,
+        "macro_f1": 0.22767770108631843,
+        "risk_macro_f1": 0.13702045193273266,
+        "risk_micro_f1": 0.20863309352517986,
+        "exact_match": 0.9107692307692308
+      },
+      "test": {
+        "micro_f1": 0.9003095975232198,
+        "macro_f1": 0.2390933593001266,
+        "risk_macro_f1": 0.15031490831168184,
+        "risk_micro_f1": 0.1990521327014218,
+        "exact_match": 0.9035469819539514
+      }
+    },
+    {
+      "model": "Word TF-IDF + SVM",
+      "params": {
+        "C": 1,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "thresholds": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "validation": {
+        "micro_f1": 0.946588183998256,
+        "macro_f1": 0.7474493151868481,
+        "risk_macro_f1": 0.7191137641142427,
+        "risk_micro_f1": 0.7157464212678937,
+        "exact_match": 0.945054945054945
+      },
+      "test": {
+        "micro_f1": 0.9525862068965517,
+        "macro_f1": 0.7851236330864377,
+        "risk_macro_f1": 0.7609899439200618,
+        "risk_micro_f1": 0.7465181058495822,
+        "exact_match": 0.9495955196017424
+      }
+    },
+    {
+      "model": "Word+char SVM tuned",
+      "params": {
+        "C": 1,
+        "class_weight": null,
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "thresholds": [
+        -0.2500022407584117,
+        -0.3642905194531474,
+        -0.07841028506885439,
+        -0.34824995065914854,
+        0.11425548876379099,
+        -0.5785446157082879,
+        -0.4977815926321769,
+        -0.2969043479419524
+      ],
+      "validation": {
+        "micro_f1": 0.9549314173742652,
+        "macro_f1": 0.7873474183150885,
+        "risk_macro_f1": 0.7634852296181631,
+        "risk_micro_f1": 0.7649402390438247,
+        "exact_match": 0.9525274725274725
+      },
+      "test": {
+        "micro_f1": 0.9488916256157636,
+        "macro_f1": 0.7768611302095368,
+        "risk_macro_f1": 0.751875748229915,
+        "risk_micro_f1": 0.7302452316076294,
+        "exact_match": 0.9458618543870566
+      }
+    },
+    {
+      "model": "MiniLM + LR tuned",
+      "params": {
+        "C": 30,
+        "class_weight": null,
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "thresholds": [
+        0.4043067596228443,
+        0.32095582288339597,
+        0.26148806650082124,
+        0.14031094358086893,
+        0.5210147927303376,
+        0.31975223960071836,
+        0.06431642500225199,
+        0.20060091333536761
+      ],
+      "validation": {
+        "micro_f1": 0.9404580152671755,
+        "macro_f1": 0.7463386174550187,
+        "risk_macro_f1": 0.718317271714644,
+        "risk_micro_f1": 0.6846473029045643,
+        "exact_match": 0.9371428571428572
+      },
+      "test": {
+        "micro_f1": 0.924074074074074,
+        "macro_f1": 0.684953189742227,
+        "risk_macro_f1": 0.6502852405700019,
+        "risk_micro_f1": 0.6074498567335244,
+        "exact_match": 0.9234598630989421
+      }
+    },
+    {
+      "model": "Hybrid SVM tuned",
+      "params": {
+        "C": 0.3,
+        "class_weight": null,
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "thresholds": [
+        -0.22002809921987,
+        -0.3189091202274321,
+        -0.24527833183747916,
+        -0.4382163229181234,
+        -0.12516775021207893,
+        -0.5877490486460979,
+        -0.4848652559939163,
+        -0.28158158362423547
+      ],
+      "validation": {
+        "micro_f1": 0.9572239196857267,
+        "macro_f1": 0.7881292276474432,
+        "risk_macro_f1": 0.7642273981143092,
+        "risk_micro_f1": 0.7623126338329764,
+        "exact_match": 0.9560439560439561
+      },
+      "test": {
+        "micro_f1": 0.9455216989843028,
+        "macro_f1": 0.773822662414759,
+        "risk_macro_f1": 0.7488422485083572,
+        "risk_micro_f1": 0.721763085399449,
+        "exact_match": 0.9427504667081519
+      }
+    }
+  ],
+  "per_class": [
+    {
+      "name": "Limitation of liability",
+      "support": 38,
+      "precision": 0.6666666666666666,
+      "recall": 0.631578947368421,
+      "f1": 0.6486486486486487
+    },
+    {
+      "name": "Unilateral termination",
+      "support": 38,
+      "precision": 0.6666666666666666,
+      "recall": 0.7894736842105263,
+      "f1": 0.7228915662650602
+    },
+    {
+      "name": "Unilateral change",
+      "support": 38,
+      "precision": 0.8,
+      "recall": 0.631578947368421,
+      "f1": 0.7058823529411765
+    },
+    {
+      "name": "Content removal",
+      "support": 13,
+      "precision": 0.6,
+      "recall": 0.9230769230769231,
+      "f1": 0.7272727272727273
+    },
+    {
+      "name": "Contract by using",
+      "support": 23,
+      "precision": 0.9166666666666666,
+      "recall": 0.4782608695652174,
+      "f1": 0.6285714285714286
+    },
+    {
+      "name": "Choice of law",
+      "support": 13,
+      "precision": 0.8125,
+      "recall": 1.0,
+      "f1": 0.896551724137931
+    },
+    {
+      "name": "Jurisdiction",
+      "support": 16,
+      "precision": 0.9230769230769231,
+      "recall": 0.75,
+      "f1": 0.8275862068965517
+    },
+    {
+      "name": "Arbitration",
+      "support": 7,
+      "precision": 1.0,
+      "recall": 0.7142857142857143,
+      "f1": 0.8333333333333334
+    }
+  ],
+  "examples": [
+    {
+      "row": 15,
+      "text": "academia.edu reserves the right , at its sole discretion , to modify the site , services and these terms , at any time and without prior notice . \n",
+      "true": [
+        "Unilateral change"
+      ],
+      "pred": [
+        "Unilateral termination",
+        "Unilateral change",
+        "Content removal"
+      ]
+    },
+    {
+      "row": 43,
+      "text": "your subscription continues until cancelled by you or we terminate your access to or use of the services or the subscription in accordance with these terms . \n",
+      "true": [],
+      "pred": [
+        "Unilateral termination"
+      ]
+    },
+    {
+      "row": 56,
+      "text": "we reserve the right to modify or terminate free trials at any time , without notice and in our sole discretion . \n",
+      "true": [
+        "Unilateral termination"
+      ],
+      "pred": [
+        "Unilateral termination",
+        "Unilateral change",
+        "Content removal"
+      ]
+    },
+    {
+      "row": 66,
+      "text": "if at any point any applicable sales use , vat , gst , excise , withholding or similar taxes or levies , whether domestic or foreign , exist , the member is liable for them . \n",
+      "true": [],
+      "pred": [
+        "Limitation of liability"
+      ]
+    },
+    {
+      "row": 67,
+      "text": "if we believe , in our sole discretion , that any member of academia.edu or academia premium or other academia.edu paid services is in breach of our terms , or act outside of the letter or spirit of our terms , we reserve the right to add limitations to your access to www.academia.edu , up to and including terminating all access to www.academia.edu . \n",
+      "true": [
+        "Unilateral termination",
+        "Unilateral change"
+      ],
+      "pred": [
+        "Unilateral termination"
+      ]
+    },
+    {
+      "row": 124,
+      "text": "you acknowledge and agree that academia.edu is not responsible or liable for : ( i ) the availability or accuracy of such websites or resources ; or ( ii ) the content , products , or services on or available from such websites or resources . \n",
+      "true": [],
+      "pred": [
+        "Limitation of liability"
+      ]
+    },
+    {
+      "row": 127,
+      "text": "academia.edu reserves the right , at its sole discretion , to discontinue or terminate the site and services and to terminate these terms , at any time and without prior notice . \n",
+      "true": [
+        "Unilateral termination"
+      ],
+      "pred": [
+        "Unilateral termination",
+        "Content removal"
+      ]
+    },
+    {
+      "row": 128,
+      "text": "if you breach any of these terms , academia.edu will have the right to suspend or disable your account or terminate these terms , at its sole discretion and without prior notice to you . \n",
+      "true": [
+        "Unilateral termination"
+      ],
+      "pred": [
+        "Unilateral termination",
+        "Content removal"
+      ]
+    },
+    {
+      "row": 129,
+      "text": "academia.edu reserves the right to revoke your access to and use of the site , services and collective content at any time , with or without cause . \n",
+      "true": [
+        "Unilateral termination"
+      ],
+      "pred": []
+    },
+    {
+      "row": 196,
+      "text": "by using amazon services , you agree to these conditions . \n",
+      "true": [
+        "Contract by using"
+      ],
+      "pred": []
+    },
+    {
+      "row": 4,
+      "text": "arbitration notice : unless you opt out of arbitration within 30 days of the date you first agree to these terms by following the opt-out procedure specified in the `` arbitration '' section below , and except for certain types of disputes described in the `` arbitration `` section below , you agree that disputes between you and academia.edu will be resolved by binding , individual arbitration and you are waiving your right to a trial by jury or to participate as a plaintiff or class member in any purported class action or representative proceeding . \n",
+      "true": [
+        "Arbitration"
+      ],
+      "pred": [
+        "Arbitration"
+      ]
+    },
+    {
+      "row": 12,
+      "text": "you acknowledge and agree that , by accessing or using the site or services or by downloading or posting any content from or on the site or through the services , you are indicating that you have read , and that you understand and agree to be bound by , these terms , whether or not you have registered on or through the site . \n",
+      "true": [
+        "Contract by using"
+      ],
+      "pred": [
+        "Contract by using"
+      ]
+    },
+    {
+      "row": 18,
+      "text": "by continuing to access or use the site or services after we have posted a modification on the site or have provided you with notice of a modification , you are indicating that you agree to be bound by the modified terms . \n",
+      "true": [
+        "Contract by using"
+      ],
+      "pred": [
+        "Contract by using"
+      ]
+    },
+    {
+      "row": 30,
+      "text": "academia.edu reserves the right to suspend or terminate your account if any information provided during the registration process or thereafter proves to be inaccurate , not current or incomplete . \n",
+      "true": [
+        "Unilateral termination"
+      ],
+      "pred": [
+        "Unilateral termination"
+      ]
+    },
+    {
+      "row": 119,
+      "text": "academia.edu reserves the right , at any time and without prior notice , to remove or disable access to any collective content , including , but not limited to , collective content that academia.edu , at its sole discretion , considers to be in violation of these terms or otherwise harmful to the site or services . \n",
+      "true": [
+        "Unilateral termination",
+        "Content removal"
+      ],
+      "pred": [
+        "Unilateral termination",
+        "Content removal"
+      ]
+    }
+  ],
+  "validation_search": [
+    {
+      "family": "Word TF-IDF + LR",
+      "params": {
+        "C": 1.0,
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "tuned": false,
+      "validation": {
+        "micro_f1": 0.9076586433260394,
+        "macro_f1": 0.22767770108631843,
+        "risk_macro_f1": 0.13702045193273266,
+        "risk_micro_f1": 0.20863309352517986,
+        "exact_match": 0.9107692307692308
+      },
+      "train_seconds": 0.23386454582214355
+    },
+    {
+      "family": "Word TF-IDF + SVM",
+      "params": {
+        "C": 0.3,
+        "class_weight": null,
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "tuned": false,
+      "validation": {
+        "micro_f1": 0.9326334208223972,
+        "macro_f1": 0.5413058599770709,
+        "risk_macro_f1": 0.4881772479981499,
+        "risk_micro_f1": 0.5310734463276836,
+        "exact_match": 0.9336263736263736
+      },
+      "train_seconds": 0.07648324966430664
+    },
+    {
+      "family": "Word TF-IDF + SVM",
+      "params": {
+        "C": 0.3,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "tuned": false,
+      "validation": {
+        "micro_f1": 0.9340277777777778,
+        "macro_f1": 0.7187368647526786,
+        "risk_macro_f1": 0.6874900346846546,
+        "risk_micro_f1": 0.6775956284153005,
+        "exact_match": 0.9327472527472528
+      },
+      "train_seconds": 0.3094608783721924
+    },
+    {
+      "family": "Word TF-IDF + SVM",
+      "params": {
+        "C": 1,
+        "class_weight": null,
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "tuned": false,
+      "validation": {
+        "micro_f1": 0.9460109289617487,
+        "macro_f1": 0.6839474272013669,
+        "risk_macro_f1": 0.6477965602995244,
+        "risk_micro_f1": 0.6650124069478908,
+        "exact_match": 0.9463736263736263
+      },
+      "train_seconds": 0.08486413955688477
+    },
+    {
+      "family": "Word TF-IDF + SVM",
+      "params": {
+        "C": 1,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "tuned": false,
+      "validation": {
+        "micro_f1": 0.946588183998256,
+        "macro_f1": 0.7474493151868481,
+        "risk_macro_f1": 0.7191137641142427,
+        "risk_micro_f1": 0.7157464212678937,
+        "exact_match": 0.945054945054945
+      },
+      "train_seconds": 0.3522975444793701
+    },
+    {
+      "family": "Word TF-IDF + SVM",
+      "params": {
+        "C": 3,
+        "class_weight": null,
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "tuned": false,
+      "validation": {
+        "micro_f1": 0.9458278724333771,
+        "macro_f1": 0.7052624955372215,
+        "risk_macro_f1": 0.6717303700696486,
+        "risk_micro_f1": 0.6745283018867925,
+        "exact_match": 0.9459340659340659
+      },
+      "train_seconds": 0.11447811126708984
+    },
+    {
+      "family": "Word TF-IDF + SVM",
+      "params": {
+        "C": 3,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "tuned": false,
+      "validation": {
+        "micro_f1": 0.9463116542994325,
+        "macro_f1": 0.727233640744107,
+        "risk_macro_f1": 0.6963802700795446,
+        "risk_micro_f1": 0.6958424507658644,
+        "exact_match": 0.9454945054945055
+      },
+      "train_seconds": 0.5302791595458984
+    },
+    {
+      "family": "Word+char SVM tuned",
+      "params": {
+        "C": 0.3,
+        "class_weight": null,
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.9536048791113048,
+        "macro_f1": 0.7778621998205677,
+        "risk_macro_f1": 0.7528754685649439,
+        "risk_micro_f1": 0.756,
+        "exact_match": 0.9516483516483516
+      },
+      "train_seconds": 0.4209411144256592
+    },
+    {
+      "family": "Word+char SVM tuned",
+      "params": {
+        "C": 0.3,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.952920662598082,
+        "macro_f1": 0.7659888506598558,
+        "risk_macro_f1": 0.7395977296310914,
+        "risk_micro_f1": 0.7458333333333333,
+        "exact_match": 0.9516483516483516
+      },
+      "train_seconds": 1.3775222301483154
+    },
+    {
+      "family": "Word+char SVM tuned",
+      "params": {
+        "C": 1,
+        "class_weight": null,
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.9549314173742652,
+        "macro_f1": 0.7873474183150885,
+        "risk_macro_f1": 0.7634852296181631,
+        "risk_micro_f1": 0.7649402390438247,
+        "exact_match": 0.9525274725274725
+      },
+      "train_seconds": 0.41522693634033203
+    },
+    {
+      "family": "Word+char SVM tuned",
+      "params": {
+        "C": 1,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.9535846589670952,
+        "macro_f1": 0.7683392603092897,
+        "risk_macro_f1": 0.7422122010838895,
+        "risk_micro_f1": 0.7510373443983402,
+        "exact_match": 0.9525274725274725
+      },
+      "train_seconds": 1.801677942276001
+    },
+    {
+      "family": "Word+char SVM tuned",
+      "params": {
+        "C": 3,
+        "class_weight": null,
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.9538729329852045,
+        "macro_f1": 0.7784085089509721,
+        "risk_macro_f1": 0.7534601838167874,
+        "risk_micro_f1": 0.758893280632411,
+        "exact_match": 0.9507692307692308
+      },
+      "train_seconds": 0.5180022716522217
+    },
+    {
+      "family": "Word+char SVM tuned",
+      "params": {
+        "C": 3,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.953625081645983,
+        "macro_f1": 0.7710293504450829,
+        "risk_macro_f1": 0.7451817329790773,
+        "risk_micro_f1": 0.7520325203252033,
+        "exact_match": 0.9507692307692308
+      },
+      "train_seconds": 2.4677298069000244
+    },
+    {
+      "family": "Word+char SVM tuned",
+      "params": {
+        "C": 10,
+        "class_weight": null,
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.9510337323177367,
+        "macro_f1": 0.7675850781504001,
+        "risk_macro_f1": 0.7414088859490582,
+        "risk_micro_f1": 0.7426326129666012,
+        "exact_match": 0.9481318681318681
+      },
+      "train_seconds": 0.9925098419189453
+    },
+    {
+      "family": "Word+char SVM tuned",
+      "params": {
+        "C": 10,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.9512407488027862,
+        "macro_f1": 0.7686470905822327,
+        "risk_macro_f1": 0.7426050581978619,
+        "risk_micro_f1": 0.7450980392156863,
+        "exact_match": 0.9481318681318681
+      },
+      "train_seconds": 3.6131818294525146
+    },
+    {
+      "family": "MiniLM + LR tuned",
+      "params": {
+        "C": 0.3,
+        "class_weight": null,
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.8840043525571273,
+        "macro_f1": 0.5902855141439189,
+        "risk_macro_f1": 0.5468363549270604,
+        "risk_micro_f1": 0.5480314960629922,
+        "exact_match": 0.8821978021978022
+      },
+      "train_seconds": 0.14144325256347656
+    },
+    {
+      "family": "MiniLM + LR tuned",
+      "params": {
+        "C": 0.3,
+        "class_weight": "balanced",
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.9086947047286991,
+        "macro_f1": 0.6672010599444298,
+        "risk_macro_f1": 0.6315892163895793,
+        "risk_micro_f1": 0.6092943201376936,
+        "exact_match": 0.9068131868131868
+      },
+      "train_seconds": 0.18271899223327637
+    },
+    {
+      "family": "MiniLM + LR tuned",
+      "params": {
+        "C": 1,
+        "class_weight": null,
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.9237472766884531,
+        "macro_f1": 0.6626016245369969,
+        "risk_macro_f1": 0.6252698879278096,
+        "risk_micro_f1": 0.625,
+        "exact_match": 0.9204395604395604
+      },
+      "train_seconds": 0.18181514739990234
+    },
+    {
+      "family": "MiniLM + LR tuned",
+      "params": {
+        "C": 1,
+        "class_weight": "balanced",
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.9163398692810457,
+        "macro_f1": 0.6966984318340107,
+        "risk_macro_f1": 0.6642583726291824,
+        "risk_micro_f1": 0.6350877192982456,
+        "exact_match": 0.9142857142857143
+      },
+      "train_seconds": 0.1328449249267578
+    },
+    {
+      "family": "MiniLM + LR tuned",
+      "params": {
+        "C": 3,
+        "class_weight": null,
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.9262974269515918,
+        "macro_f1": 0.7081170771550362,
+        "risk_macro_f1": 0.6763824521745392,
+        "risk_micro_f1": 0.6554307116104869,
+        "exact_match": 0.9235164835164835
+      },
+      "train_seconds": 0.1593799591064453
+    },
+    {
+      "family": "MiniLM + LR tuned",
+      "params": {
+        "C": 3,
+        "class_weight": "balanced",
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.921333623883199,
+        "macro_f1": 0.7136419107909652,
+        "risk_macro_f1": 0.6829832882536973,
+        "risk_micro_f1": 0.644808743169399,
+        "exact_match": 0.9182417582417582
+      },
+      "train_seconds": 0.22023916244506836
+    },
+    {
+      "family": "MiniLM + LR tuned",
+      "params": {
+        "C": 10,
+        "class_weight": null,
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.9378949662235782,
+        "macro_f1": 0.7321132054889752,
+        "risk_macro_f1": 0.7025040350517759,
+        "risk_micro_f1": 0.680161943319838,
+        "exact_match": 0.9345054945054945
+      },
+      "train_seconds": 0.18186688423156738
+    },
+    {
+      "family": "MiniLM + LR tuned",
+      "params": {
+        "C": 10,
+        "class_weight": "balanced",
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.9324029655473179,
+        "macro_f1": 0.7072477921529092,
+        "risk_macro_f1": 0.6749494035105557,
+        "risk_micro_f1": 0.650103519668737,
+        "exact_match": 0.9296703296703297
+      },
+      "train_seconds": 0.23824024200439453
+    },
+    {
+      "family": "MiniLM + LR tuned",
+      "params": {
+        "C": 30,
+        "class_weight": null,
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.9404580152671755,
+        "macro_f1": 0.7463386174550187,
+        "risk_macro_f1": 0.718317271714644,
+        "risk_micro_f1": 0.6846473029045643,
+        "exact_match": 0.9371428571428572
+      },
+      "train_seconds": 0.16059398651123047
+    },
+    {
+      "family": "MiniLM + LR tuned",
+      "params": {
+        "C": 30,
+        "class_weight": "balanced",
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.9387399171571833,
+        "macro_f1": 0.732436540667334,
+        "risk_macro_f1": 0.7028414599364166,
+        "risk_micro_f1": 0.6681034482758621,
+        "exact_match": 0.9367032967032967
+      },
+      "train_seconds": 0.3251526355743408
+    },
+    {
+      "family": "Hybrid SVM tuned",
+      "params": {
+        "C": 0.3,
+        "class_weight": null,
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.9572239196857267,
+        "macro_f1": 0.7881292276474432,
+        "risk_macro_f1": 0.7642273981143092,
+        "risk_micro_f1": 0.7623126338329764,
+        "exact_match": 0.9560439560439561
+      },
+      "train_seconds": 1.0916430950164795
+    },
+    {
+      "family": "Hybrid SVM tuned",
+      "params": {
+        "C": 0.3,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.9526923915413124,
+        "macro_f1": 0.77738675543256,
+        "risk_macro_f1": 0.7524940851917034,
+        "risk_micro_f1": 0.7565392354124748,
+        "exact_match": 0.9503296703296703
+      },
+      "train_seconds": 2.742149829864502
+    },
+    {
+      "family": "Hybrid SVM tuned",
+      "params": {
+        "C": 1,
+        "class_weight": null,
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.9568251199302225,
+        "macro_f1": 0.7874681392113616,
+        "risk_macro_f1": 0.7635223294552977,
+        "risk_micro_f1": 0.768595041322314,
+        "exact_match": 0.9547252747252747
+      },
+      "train_seconds": 1.0907657146453857
+    },
+    {
+      "family": "Hybrid SVM tuned",
+      "params": {
+        "C": 1,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.9531692441733827,
+        "macro_f1": 0.7839045489322058,
+        "risk_macro_f1": 0.7597767608967925,
+        "risk_micro_f1": 0.7659574468085106,
+        "exact_match": 0.9512087912087912
+      },
+      "train_seconds": 3.4611458778381348
+    },
+    {
+      "family": "Hybrid SVM tuned",
+      "params": {
+        "C": 3,
+        "class_weight": null,
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.9557637829592504,
+        "macro_f1": 0.7843750469069254,
+        "risk_macro_f1": 0.7601087865880731,
+        "risk_micro_f1": 0.7676767676767676,
+        "exact_match": 0.9534065934065934
+      },
+      "train_seconds": 1.4221036434173584
+    },
+    {
+      "family": "Hybrid SVM tuned",
+      "params": {
+        "C": 3,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.955574912891986,
+        "macro_f1": 0.7842189546016775,
+        "risk_macro_f1": 0.7599384433590948,
+        "risk_micro_f1": 0.7707509881422925,
+        "exact_match": 0.9534065934065934
+      },
+      "train_seconds": 4.108945608139038
+    },
+    {
+      "family": "Hybrid SVM tuned",
+      "params": {
+        "C": 10,
+        "class_weight": null,
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.9521322889469104,
+        "macro_f1": 0.7747221757766458,
+        "risk_macro_f1": 0.7494651610217649,
+        "risk_micro_f1": 0.7524752475247525,
+        "exact_match": 0.949010989010989
+      },
+      "train_seconds": 1.8466126918792725
+    },
+    {
+      "family": "Hybrid SVM tuned",
+      "params": {
+        "C": 10,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "max_iter": 5000
+      },
+      "tuned": true,
+      "validation": {
+        "micro_f1": 0.9546840958605665,
+        "macro_f1": 0.7789260631551587,
+        "risk_macro_f1": 0.7540370626308126,
+        "risk_micro_f1": 0.7601626016260162,
+        "exact_match": 0.9520879120879121
+      },
+      "train_seconds": 6.350634574890137
+    }
+  ]
+}

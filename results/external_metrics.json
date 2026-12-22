@@ -1,0 +1,48 @@
+{
+  "rows": 67,
+  "risk_rows": 18,
+  "label_support": [
+    10,
+    2,
+    3,
+    0,
+    2,
+    0,
+    1,
+    0
+  ],
+  "supported_risk_labels": [
+    "Limitation of liability",
+    "Unilateral termination",
+    "Unilateral change",
+    "Contract by using",
+    "Jurisdiction"
+  ],
+  "models": {
+    "Word TF-IDF + SVM": {
+      "micro_f1_risk": 0.5714285714285714,
+      "macro_f1_supported_risks": 0.6923076923076923,
+      "exact_match": 0.835820895522388,
+      "number_flagged": 10
+    },
+    "Hybrid SVM tuned": {
+      "micro_f1_risk": 0.6206896551724138,
+      "macro_f1_supported_risks": 0.7523076923076923,
+      "exact_match": 0.835820895522388,
+      "number_flagged": 11
+    },
+    "LegalBERT-small partial fine-tune": {
+      "micro_f1_risk": 0.6206896551724138,
+      "macro_f1_supported_risks": 0.718974358974359,
+      "exact_match": 0.835820895522388,
+      "number_flagged": 11
+    },
+    "Calibrated score ensemble": {
+      "micro_f1_risk": 0.6,
+      "macro_f1_supported_risks": 0.6856410256410256,
+      "exact_match": 0.8208955223880597,
+      "number_flagged": 12
+    }
+  },
+  "note": "Single AI-assisted, non-expert pilot annotation; not used for training or model selection."
+}

@@ -1,0 +1,51 @@
+{
+  "threshold_ablation": {
+    "test": {
+      "untuned": {
+        "micro": 0.9350247524752475,
+        "macro": 0.5909850930434313,
+        "risk_macro": 0.54388228931466
+      },
+      "tuned": {
+        "micro": 0.9455216989843028,
+        "macro": 0.773822662414759,
+        "risk_macro": 0.7488422485083572
+      }
+    },
+    "validation": {
+      "untuned": {
+        "micro": 0.9348206474190727,
+        "macro": 0.5368024071727775,
+        "risk_macro": 0.4829387954387954
+      },
+      "tuned": {
+        "micro": 0.9572239196857267,
+        "macro": 0.7881292276474432,
+        "risk_macro": 0.7642273981143092
+      }
+    }
+  },
+  "bootstrap_sentence_macro_f1_CI95": [
+    0.7163032631349529,
+    0.819497466894738
+  ],
+  "overlap_exact_normalized": {
+    "train_validation_unique": 18,
+    "train_test_unique": 33,
+    "validation_test_unique": 8,
+    "test_rows_also_train": 33
+  },
+  "length_cut_median_words": 27.0,
+  "short_test": {
+    "rows": 843,
+    "micro": 0.9489136817381092,
+    "macro": 0.5798339600819564,
+    "risk_macro": 0.53020523594053
+  },
+  "long_test": {
+    "rows": 764,
+    "micro": 0.9417852522639069,
+    "macro": 0.786583171275055,
+    "risk_macro": 0.7636654661806774
+  }
+}
