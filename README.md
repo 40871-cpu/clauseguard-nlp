@@ -62,3 +62,8 @@ The calibrated ensemble combines development-standardized margins/logits from wo
 | Calibrated score ensemble | 81.73% | 95.81% | 83.64% |
 
 The exploratory ensemble reaches 83.64% macro-F1 and 95.81% micro-F1. Published Legal-BERT (83.0 / 96.0 macro / micro) is close on macro but higher on micro; significance was not established (sentence bootstrap 95% interval 79.09–87.12% for our macro-F1). Corrected LexGLUE v4 Table 3 reports TF-IDF+SVM 75.0 / 94.7 (macro / micro, https://arxiv.org/abs/2110.00976v4). Siddig and Georges (2026 preprint, Table 5, https://arxiv.org/abs/2610.13722) report 86.0 / 96.8. We do not claim SOTA. The hybrid SVM did not outperform the word SVM on test (77.38 vs. 78.51 macro-F1). See results/final_metrics.json for the exact values and validation search.
+
+
+## Additional ToS-100 benchmark (22 December 2026)
+
+See [the independent five-category benchmark](tos100/README.md) with the released ten document folds, 66.09% mean positive-class F1 compared with the 62.60% per-category best envelope from Ruggeri et al. (2022), Table 7. This is a scoped comparison, not a universal SOTA claim. The report is submitted separately; sources and reproducibility material are in `tos100/`. Original UNFAIR-ToS results remain unchanged.

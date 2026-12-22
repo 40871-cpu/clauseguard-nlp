@@ -1,0 +1,179 @@
+{
+  "dataset_rows": 20417,
+  "document_count": 100,
+  "supports": {
+    "A": 106,
+    "CH": 344,
+    "CR": 216,
+    "LTD": 626,
+    "TER": 420
+  },
+  "no_positive_five_categories": 18843,
+  "folds": [
+    {
+      "fold": "fold_0",
+      "train_docs": 72,
+      "validation_docs": 18,
+      "test_docs": 10,
+      "train_rows": 14346,
+      "validation_rows": 4025,
+      "test_rows": 2046,
+      "test_rows_exact_text_seen_in_train": 19
+    },
+    {
+      "fold": "fold_1",
+      "train_docs": 72,
+      "validation_docs": 18,
+      "test_docs": 10,
+      "train_rows": 13623,
+      "validation_rows": 4941,
+      "test_rows": 1853,
+      "test_rows_exact_text_seen_in_train": 28
+    },
+    {
+      "fold": "fold_2",
+      "train_docs": 72,
+      "validation_docs": 18,
+      "test_docs": 10,
+      "train_rows": 15145,
+      "validation_rows": 3461,
+      "test_rows": 1811,
+      "test_rows_exact_text_seen_in_train": 43
+    },
+    {
+      "fold": "fold_3",
+      "train_docs": 72,
+      "validation_docs": 18,
+      "test_docs": 10,
+      "train_rows": 14461,
+      "validation_rows": 4077,
+      "test_rows": 1879,
+      "test_rows_exact_text_seen_in_train": 25
+    },
+    {
+      "fold": "fold_4",
+      "train_docs": 72,
+      "validation_docs": 18,
+      "test_docs": 10,
+      "train_rows": 14598,
+      "validation_rows": 3469,
+      "test_rows": 2350,
+      "test_rows_exact_text_seen_in_train": 41
+    },
+    {
+      "fold": "fold_5",
+      "train_docs": 72,
+      "validation_docs": 18,
+      "test_docs": 10,
+      "train_rows": 14382,
+      "validation_rows": 4320,
+      "test_rows": 1715,
+      "test_rows_exact_text_seen_in_train": 35
+    },
+    {
+      "fold": "fold_6",
+      "train_docs": 72,
+      "validation_docs": 18,
+      "test_docs": 10,
+      "train_rows": 15200,
+      "validation_rows": 3443,
+      "test_rows": 1774,
+      "test_rows_exact_text_seen_in_train": 26
+    },
+    {
+      "fold": "fold_7",
+      "train_docs": 72,
+      "validation_docs": 18,
+      "test_docs": 10,
+      "train_rows": 14743,
+      "validation_rows": 3437,
+      "test_rows": 2237,
+      "test_rows_exact_text_seen_in_train": 85
+    },
+    {
+      "fold": "fold_8",
+      "train_docs": 72,
+      "validation_docs": 18,
+      "test_docs": 10,
+      "train_rows": 14707,
+      "validation_rows": 3801,
+      "test_rows": 1909,
+      "test_rows_exact_text_seen_in_train": 71
+    },
+    {
+      "fold": "fold_9",
+      "train_docs": 72,
+      "validation_docs": 18,
+      "test_docs": 10,
+      "train_rows": 14505,
+      "validation_rows": 3069,
+      "test_rows": 2843,
+      "test_rows_exact_text_seen_in_train": 20
+    }
+  ],
+  "all_250_metrics_recomputed": true,
+  "all_rows_predicted_once_per_method_category": true,
+  "method_means": {
+    "guideline_hybrid": 0.660873999630782,
+    "nb_svm": 0.6496905279839776,
+    "semantic_svm": 0.5494766109524406,
+    "word_char_svm": 0.6541808766154185,
+    "word_lr": 0.6378407572663983
+  },
+  "published_table7": {
+    "SVM": [
+      0.35,
+      0.673,
+      0.538,
+      0.636,
+      0.636
+    ],
+    "CNN": [
+      0.361,
+      0.654,
+      0.584,
+      0.627,
+      0.612
+    ],
+    "LSTM": [
+      0.326,
+      0.639,
+      0.498,
+      0.589,
+      0.589
+    ],
+    "MANN weak": [
+      0.503,
+      0.67,
+      0.596,
+      0.649,
+      0.664
+    ],
+    "MANN strong": [
+      0.526,
+      0.665,
+      0.606,
+      0.659,
+      0.666
+    ]
+  },
+  "published_per_class_best": [
+    0.526,
+    0.673,
+    0.606,
+    0.659,
+    0.666
+  ],
+  "sha256": {
+    "source_memnet/local_database/ToS_100/dataset.csv": "7339d56c227e7db3785a3d7aa274b5cdba556c9c20fb4d931eef214dedbfab8e",
+    "source_memnet/prebuilt_folds/tos_100_splits_10_kfold.json": "2919b17a3439ba4b52711e95f7da69eab4dc5cc130bec8f6b82da835be15bb53",
+    "embed.py": "64e6db7dd8d5989a5d1d9b487470a4ef325958e43eaf77511bf01f218d573911",
+    "benchmark.py": "bec8b3e8a320a6557a79b6dc180548c556d991d26a04a89b3c55f5f8786cd76d",
+    "audit.py": "e31f2475b0d54cc2079dfecad1e08909935c63fb6605cc34b65d1fb567ceadf2",
+    "metrics_by_fold.csv": "e6149e3dbb03f86d635bfb337b981f545d5bfa870c1c537e32f9dbf735c7ef80",
+    "summary.csv": "f64e9e50b1d74cee308a20ffe1a6bcace5aca60cf5078f6cc5f2002c49942e29",
+    "oof_predictions.npz": "15b5e0d0fe4ab9a95c734c9327f260caa7cfed17d9b42a6aedbe35922c341caa",
+    "minilm/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+    "minilm/onnx/model_quint8_avx2.onnx": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21"
+  }
+}
